@@ -101,8 +101,198 @@ const preschoolTopics={
   {q:'Was bedeutet ein grünes Ampellicht für Fußgänger?',e:'🚦',o:['Gehen, wenn es sicher ist','Immer rennen','Auf der Straße spielen'],c:0,h:'Trotz Grün immer auf den Verkehr achten.'}
  ]}
 };
+
+// Erweiterung: zusätzliche Aufgaben je Lernstufe. Die ersten drei Aufgaben
+// bleiben unverändert, damit bereits gesammelte Sterne nicht durcheinanderkommen.
+const morePreschoolTasks={
+ numbers:{
+  m:[
+   {q:'Welche Zahl kommt vor 3?',e:'? · 3',o:['2','4','5'],c:0,h:'Zähle rückwärts: 3, 2.'},
+   {q:'Wie viele Blumen siehst du?',e:'🌼 🌼 🌼 🌼',o:['3','4','5'],c:1,h:'Zähle die vier Blumen.'},
+   {q:'Was ist 1 + 1?',e:'🍎 + 🍎',o:['1','2','3'],c:1,h:'Ein Apfel und noch einer.'},
+   {q:'Welche Zahl ist größer?',e:'2 oder 5?',o:['2','5','Beide gleich'],c:1,h:'Fünf kommt nach zwei.'},
+   {q:'Wie viele Finger sind an einer Hand?',e:'🖐️',o:['4','5','6'],c:1,h:'Zähle die Finger deiner Hand.'},
+   {q:'Welche Zahl fehlt?',e:'1 · 2 · ? · 4',o:['3','5','6'],c:0,h:'Die Zahlen gehen der Reihe nach.'},
+   {q:'Wie viele Bälle sind es?',e:'⚽ ⚽',o:['1','2','3'],c:1,h:'Zähle die Bälle.'},
+   {q:'Was ist 2 + 1?',e:'🐞 🐞 + 🐞',o:['2','3','4'],c:1,h:'Zwei Marienkäfer und einer dazu.'},
+   {q:'Welche Zahl ist kleiner?',e:'1 oder 3?',o:['1','3','Beide gleich'],c:0,h:'Eins ist weniger als drei.'},
+   {q:'Zähle die Herzen.',e:'❤️ ❤️ ❤️ ❤️ ❤️',o:['4','5','6'],c:1,h:'Es sind fünf Herzen.'},
+   {q:'Was kommt nach 6?',e:'6 → ?',o:['5','7','8'],c:1,h:'Zähle weiter: sechs, sieben.'},
+   {q:'Wie viele Räder haben zwei Fahrräder?',e:'🚲 🚲',o:['2','3','4'],c:2,h:'Jedes Fahrrad hat zwei Räder.'}
+  ],
+  b:[
+   {q:'Was ist 6 + 2?',e:'6 + 2 = ?',o:['7','8','9'],c:1,h:'Zähle zwei Schritte ab sechs weiter.'},
+   {q:'Welche Zahl fehlt?',e:'5 · 10 · 15 · ?',o:['18','20','25'],c:1,h:'Es kommen immer fünf dazu.'},
+   {q:'Was ist 9 − 3?',e:'9 − 3 = ?',o:['5','6','7'],c:1,h:'Gehe von neun drei Schritte zurück.'},
+   {q:'Welche Zahl ist gerade?',e:'',o:['7','8','9'],c:1,h:'Eine gerade Zahl lässt sich in zwei gleiche Gruppen teilen.'},
+   {q:'Wie viele Minuten hat eine Stunde?',e:'🕒',o:['30','60','100'],c:1,h:'Eine Stunde hat sechzig Minuten.'},
+   {q:'Was ist 5 + 5?',e:'⭐ ⭐ ⭐ ⭐ ⭐ + ⭐ ⭐ ⭐ ⭐ ⭐',o:['9','10','11'],c:1,h:'Fünf plus fünf ist zehn.'},
+   {q:'Welche Zahl liegt zwischen 12 und 14?',e:'12 · ? · 14',o:['11','13','15'],c:1,h:'Zähle von zwölf weiter.'},
+   {q:'Was ist 10 − 4?',e:'10 − 4 = ?',o:['5','6','7'],c:1,h:'Nimm vier von zehn weg.'},
+   {q:'Welche Reihe zählt in Zweierschritten?',e:'',o:['2 · 4 · 6 · 8','1 · 3 · 4 · 6','5 · 6 · 8 · 9'],c:0,h:'Bei jedem Schritt kommen zwei dazu.'},
+   {q:'Lina hat 4 Murmeln und bekommt 3. Wie viele hat sie?',e:'🔵🔵🔵🔵 + 🔵🔵🔵',o:['6','7','8'],c:1,h:'Vier plus drei.'},
+   {q:'Welche Zahl ist die größte?',e:'',o:['19','16','21'],c:2,h:'Vergleiche die Zehner und Einer.'},
+   {q:'Was ist die Hälfte von 8?',e:'8 → zwei gleiche Gruppen',o:['3','4','5'],c:1,h:'Teile acht in zwei gleich große Gruppen.'}
+  ]
+ },
+ colors:{
+  m:[
+   {q:'Welche Farbe hat Gras meistens?',e:'🌱',o:['Grün','Rot','Lila'],c:0,h:'Schau auf eine Wiese.'},
+   {q:'Welche Farbe hat eine Erdbeere?',e:'🍓',o:['Blau','Rot','Gelb'],c:1,h:'Eine reife Erdbeere ist rot.'},
+   {q:'Welche Farbe hat der Himmel an einem klaren Tag?',e:'☀️',o:['Blau','Braun','Rosa'],c:0,h:'Schau nach oben.'},
+   {q:'Welche Farbe hat eine Orange?',e:'🍊',o:['Orange','Grün','Schwarz'],c:0,h:'Die Frucht verrät ihren Namen.'},
+   {q:'Welche Farbe hat Schnee?',e:'❄️',o:['Weiß','Rot','Grün'],c:0,h:'Schnee sieht meistens weiß aus.'},
+   {q:'Welche Farbe hat eine Zitrone?',e:'🍋',o:['Gelb','Lila','Blau'],c:0,h:'Sie ist sonnengelb.'},
+   {q:'Welche Farbe entsteht aus Rot und Gelb?',e:'🔴 + 🟡',o:['Orange','Blau','Grün'],c:0,h:'Denke an eine Orange.'},
+   {q:'Welche Farbe hat eine Schokoladentafel?',e:'🍫',o:['Braun','Pink','Türkis'],c:0,h:'Kakao ist meist braun.'},
+   {q:'Welche Farbe hat eine Gurke außen?',e:'🥒',o:['Grün','Rosa','Weiß'],c:0,h:'Gurken wachsen an grünen Pflanzen.'},
+   {q:'Welche Farbe hat eine reife Blaubeere?',e:'🫐',o:['Blau','Gelb','Orange'],c:0,h:'Ihr Name hilft dir.'},
+   {q:'Welche Farbe hat eine Wolke oft?',e:'☁️',o:['Weiß','Rot','Grün'],c:0,h:'Wolken erscheinen oft weiß oder grau.'},
+   {q:'Welche Farbe ist dunkler: Hellblau oder Dunkelblau?',e:'',o:['Hellblau','Dunkelblau','Gleich'],c:1,h:'Das Wort dunkel verrät es.'}
+  ],
+  b:[
+   {q:'Welche zwei Farben ergeben Violett?',e:'🎨',o:['Rot + Blau','Gelb + Grün','Weiß + Orange'],c:0,h:'Mische Rot und Blau.'},
+   {q:'Welche Farbe entsteht aus Blau und Rot?',e:'🔵 + 🔴',o:['Violett','Gelb','Grün'],c:0,h:'Sie liegt zwischen Rot und Blau.'},
+   {q:'Welche Farbe ist eine warme Farbe?',e:'',o:['Orange','Blau','Türkis'],c:0,h:'Denke an Feuer und Sonne.'},
+   {q:'Welche Farbe ist eine kühle Farbe?',e:'',o:['Rot','Blau','Orange'],c:1,h:'Denke an Wasser und Eis.'},
+   {q:'Welche Farbe entsteht aus Schwarz und Weiß?',e:'⚫ + ⚪',o:['Grau','Grün','Pink'],c:0,h:'Es ist die Farbe zwischen Schwarz und Weiß.'},
+   {q:'Welche Farbe passt zu einer reifen Banane?',e:'🍌',o:['Gelb','Blau','Grau'],c:0,h:'Die Schale ist meistens gelb.'},
+   {q:'Wie nennt man Rot, Gelb und Blau beim Malen oft?',e:'🎨',o:['Grundfarben','Regenfarben','Dunkelfarben'],c:0,h:'Aus ihnen lassen sich viele andere Farben mischen.'},
+   {q:'Welche Farbe entsteht aus Gelb und Blau?',e:'🟡 + 🔵',o:['Grün','Rosa','Braun'],c:0,h:'So sehen viele Blätter aus.'},
+   {q:'Was ist heller?',e:'',o:['Dunkelgrau','Hellgrau','Beide gleich'],c:1,h:'Achte auf den Wortanfang.'},
+   {q:'Welche Farbe hat eine typische Karotte?',e:'🥕',o:['Orange','Lila','Blau'],c:0,h:'Karotten sind meistens orange.'},
+   {q:'Welche Farbe hat ein Rubin?',e:'💎',o:['Rot','Grün','Weiß'],c:0,h:'Der Edelstein ist für seine rote Farbe bekannt.'},
+   {q:'Welche Farbe entsteht aus Rot und Weiß?',e:'🔴 + ⚪',o:['Rosa','Schwarz','Grün'],c:0,h:'Weiß macht Rot heller.'}
+  ]
+ },
+ shapes:{
+  m:[
+   {q:'Welche Form hat ein Teller meistens?',e:'🍽️',o:['Kreis','Dreieck','Stern'],c:0,h:'Ein Teller ist rund.'},
+   {q:'Welche Form hat ein Fenster oft?',e:'🪟',o:['Rechteck','Kreis','Herz'],c:0,h:'Es hat vier Ecken und zwei lange Seiten.'},
+   {q:'Wie viele Ecken hat ein Quadrat?',e:'🟦',o:['3','4','5'],c:1,h:'Zähle die vier Ecken.'},
+   {q:'Welche Form hat ein Verkehrsschild mit drei Ecken?',e:'🚸',o:['Dreieck','Kreis','Oval'],c:0,h:'Drei Ecken bilden ein Dreieck.'},
+   {q:'Was kommt als Nächstes?',e:'⭐ 🌙 ⭐ 🌙 ?',o:['⭐','🌙','❤️'],c:0,h:'Stern und Mond wechseln sich ab.'},
+   {q:'Welche Form ist ganz rund?',e:'',o:['Kreis','Rechteck','Dreieck'],c:0,h:'Ein Kreis hat keine Ecken.'},
+   {q:'Welche Form hat ein Buch von vorne?',e:'📕',o:['Rechteck','Kreis','Dreieck'],c:0,h:'Es hat vier Ecken.'},
+   {q:'Was passt nicht dazu?',e:'🔴 🔴 🔺 🔴',o:['Der erste Kreis','Das Dreieck','Der letzte Kreis'],c:1,h:'Drei Formen sind rund.'},
+   {q:'Wie viele Seiten hat ein Dreieck?',e:'🔺',o:['2','3','4'],c:1,h:'Drei Seiten bilden die Form.'},
+   {q:'Welches Muster wiederholt sich?',e:'🔵 🔴 🔵 🔴 ?',o:['🔵','🟢','⭐'],c:0,h:'Blau und Rot wechseln.'},
+   {q:'Welche Form sieht aus wie ein Ei?',e:'🥚',o:['Oval','Quadrat','Dreieck'],c:0,h:'Sie ist länglich und rund.'},
+   {q:'Wie viele Ecken hat ein Stern mit fünf Zacken?',e:'⭐',o:['3','5','8'],c:1,h:'Zähle die Spitzen.'}
+  ],
+  b:[
+   {q:'Wie viele Seiten hat ein Sechseck?',e:'⬡',o:['5','6','8'],c:1,h:'Hexa bedeutet sechs.'},
+   {q:'Welche Form hat vier gleich lange Seiten und vier rechte Winkel?',e:'',o:['Quadrat','Dreieck','Kreis'],c:0,h:'Alle Seiten sind gleich lang.'},
+   {q:'Setze fort: Kreis, Quadrat, Kreis, Quadrat …',e:'⭕ 🟦 ⭕ 🟦 ?',o:['⭕','🔺','🟦'],c:0,h:'Die beiden Formen wechseln sich ab.'},
+   {q:'Wie viele Ecken hat ein Rechteck?',e:'▭',o:['2','4','6'],c:1,h:'Zähle jede Ecke.'},
+   {q:'Welche Form hat keine gerade Seite?',e:'',o:['Kreis','Dreieck','Quadrat'],c:0,h:'Sie ist überall rund.'},
+   {q:'Welches Muster wächst jeweils um einen Punkt?',e:'•  ••  •••  ?',o:['••','••••','•'],c:1,h:'Jede Gruppe hat einen Punkt mehr.'},
+   {q:'Wie heißt eine Form mit fünf Seiten?',e:'⬠',o:['Fünfeck','Sechseck','Viereck'],c:0,h:'Der Name verrät die Anzahl.'},
+   {q:'Welche Figur ist symmetrisch?',e:'',o:['Ein gleichseitiges Herzbild','Ein zufälliger Klecks','Eine unregelmäßige Linie'],c:0,h:'Beide Seiten sehen spiegelbildlich aus.'},
+   {q:'Wie viele Flächen hat ein Würfel?',e:'🎲',o:['4','6','8'],c:1,h:'Ein Würfel hat sechs quadratische Flächen.'},
+   {q:'Welche Form entsteht aus zwei gleichen Dreiecken an einer Seite?',e:'',o:['Ein Quadrat','Ein Kreis','Ein Oval'],c:0,h:'Zwei passende halbe Quadrate ergeben ein Quadrat.'},
+   {q:'Was kommt in der Reihe als Nächstes?',e:'🔺 🔺 ⚪ 🔺 🔺 ⚪ ?',o:['🔺','⚪','🟦'],c:0,h:'Zwei Dreiecke, dann ein Kreis.'},
+   {q:'Welche Körperform hat ein Fußball?',e:'⚽',o:['Kugel','Würfel','Pyramide'],c:0,h:'Ein Ball ist rund wie eine Kugel.'}
+  ]
+ },
+ animals:{
+  m:[
+   {q:'Welches Tier gibt Milch?',e:'🐄',o:['Kuh','Fisch','Schmetterling'],c:0,h:'Dieses Tier lebt oft auf dem Bauernhof.'},
+   {q:'Welches Tier hat einen langen Hals?',e:'🦒',o:['Giraffe','Katze','Ente'],c:0,h:'Sie kann hoch oben Blätter fressen.'},
+   {q:'Wo lebt ein Fisch?',e:'🐟',o:['Im Wasser','Im Baum','Im Sandkasten'],c:0,h:'Er schwimmt.'},
+   {q:'Welches Tier hat einen Rüssel?',e:'🐘',o:['Elefant','Pferd','Hase'],c:0,h:'Sein Rüssel ist sehr lang.'},
+   {q:'Was wächst an einem Baum?',e:'🌳',o:['Blätter','Schuhe','Löffel'],c:0,h:'Im Frühling bekommt er neues Grün.'},
+   {q:'Welches Tier hüpft und hat lange Ohren?',e:'🐰',o:['Hase','Kuh','Wal'],c:0,h:'Es knabbert gern Karotten.'},
+   {q:'Was brauchen Pflanzen außer Wasser?',e:'🌱',o:['Licht','Fernsehen','Spielzeug'],c:0,h:'Die Sonne hilft ihnen beim Wachsen.'},
+   {q:'Welches Tier macht „Muh“?',e:'🐮',o:['Kuh','Schaf','Hund'],c:0,h:'Es lebt auf dem Bauernhof.'},
+   {q:'Welche Jahreszeit kommt nach dem Winter?',e:'🌷',o:['Frühling','Herbst','Winter'],c:0,h:'Dann blühen viele Blumen.'},
+   {q:'Welches Tier trägt sein Haus auf dem Rücken?',e:'🐌',o:['Schnecke','Fuchs','Pferd'],c:0,h:'Es hat ein Schneckenhaus.'},
+   {q:'Was fällt im Herbst oft von Bäumen?',e:'🍂',o:['Blätter','Sterne','Fische'],c:0,h:'Sie werden bunt und fallen herunter.'},
+   {q:'Welches Tier ist ein Vogel?',e:'🐦',o:['Spatz','Katze','Frosch'],c:0,h:'Ein Vogel hat Federn und einen Schnabel.'}
+  ],
+  b:[
+   {q:'Welches Tier ist ein Säugetier und lebt im Meer?',e:'🐬',o:['Delfin','Hai','Qualle'],c:0,h:'Es atmet Luft und säugt seine Jungen.'},
+   {q:'Was brauchen Bienen von Blumen?',e:'🐝 🌼',o:['Nektar und Pollen','Steine','Sand'],c:0,h:'Damit stellen Bienen unter anderem Honig her.'},
+   {q:'Welche Jahreszeit ist meist am kältesten?',e:'❄️',o:['Winter','Sommer','Frühling'],c:0,h:'Dann gibt es manchmal Schnee.'},
+   {q:'Was ist ein Lebensraum?',e:'🌲 🐿️',o:['Der Ort, an dem ein Tier lebt','Ein Spielzeug','Ein Wetterbericht'],c:0,h:'Dort findet es Nahrung und Schutz.'},
+   {q:'Welches Tier ist ein Amphibium?',e:'🐸',o:['Frosch','Adler','Pferd'],c:0,h:'Es lebt im Laufe seines Lebens im Wasser und an Land.'},
+   {q:'Warum sind Bäume wichtig?',e:'🌳',o:['Sie bieten Lebensraum und produzieren Sauerstoff','Sie machen den Himmel dunkel','Sie brauchen keinen Platz'],c:0,h:'Viele Tiere leben in Bäumen; Blätter betreiben Photosynthese.'},
+   {q:'Welches Tier hält Winterschlaf?',e:'🦔',o:['Igel','Pferd','Ente'],c:0,h:'Dieses stachelige Tier schläft in der kalten Zeit lange.'},
+   {q:'Was ist eine Nahrungskette?',e:'🌿 🐛 🐦',o:['Wer wen frisst','Eine Einkaufsliste','Eine Tierfamilie'],c:0,h:'Sie zeigt, wie Energie durch Nahrung weitergegeben wird.'},
+   {q:'Welcher Planet ist unser Zuhause?',e:'🌍',o:['Erde','Mars','Jupiter'],c:0,h:'Auf diesem Planeten leben wir.'},
+   {q:'Was entsteht, wenn Wasser gefriert?',e:'🧊',o:['Eis','Dampf','Sand'],c:0,h:'Bei Kälte wird flüssiges Wasser fest.'},
+   {q:'Welche Tiere sind Insekten?',e:'',o:['Biene und Ameise','Katze und Hund','Frosch und Fisch'],c:0,h:'Insekten haben sechs Beine.'},
+   {q:'Was ist für einen Regenwald typisch?',e:'🌴',o:['Viele Bäume und viel Regen','Nur Eis','Kein Wasser'],c:0,h:'Dort ist es warm und feucht.'}
+  ]
+ },
+ logic:{
+  m:[
+   {q:'Was passt zusammen?',e:'🧦',o:['Schuhe','Löffel','Ball'],c:0,h:'Socken trägt man an den Füßen.'},
+   {q:'Welches Tier ist am größten?',e:'🐭 🐘 🐱',o:['Maus','Elefant','Katze'],c:1,h:'Der Elefant ist viel größer.'},
+   {q:'Was kommt als Nächstes?',e:'🍎 🍌 🍎 🍌 ?',o:['🍎','🍇','🥕'],c:0,h:'Apfel und Banane wechseln.'},
+   {q:'Was braucht man zum Zähneputzen?',e:'🪥',o:['Zahnbürste','Gabel','Mütze'],c:0,h:'Damit putzt du deine Zähne.'},
+   {q:'Welches Bild gehört nicht in die Küche?',e:'🍽️ 🥄 🛏️',o:['Teller','Löffel','Bett'],c:2,h:'Im Bett schläft man.'},
+   {q:'Was ist schwerer?',e:'🪶 🪨',o:['Feder','Stein','Gleich schwer'],c:1,h:'Ein Stein ist schwerer als eine Feder.'},
+   {q:'Welche Sache benutzt man bei Regen?',e:'🌧️',o:['Regenschirm','Sonnenbrille','Schlittschuhe'],c:0,h:'Er hält den Regen ab.'},
+   {q:'Was kommt zuerst?',e:'🌱 🌳',o:['Samen','Großer Baum','Frucht'],c:0,h:'Aus einem Samen kann eine Pflanze wachsen.'},
+   {q:'Finde das passende Paar.',e:'🔒',o:['🔑','🍓','🌙'],c:0,h:'Ein Schlüssel passt zum Schloss.'},
+   {q:'Welche Gruppe ist gleich?',e:'🐟 🐟 🐟',o:['🐟 🐟 🐟','🐟 🐠','🐟 🐟'],c:0,h:'Achte auf Anzahl und Art.'},
+   {q:'Was gehört in den Kühlschrank?',e:'🥛',o:['Milch','Buch','Schuh'],c:0,h:'Milch bleibt gekühlt frisch.'},
+   {q:'Was ist das Gegenteil von groß?',e:'',o:['Klein','Lang','Laut'],c:0,h:'Das Gegenteil beschreibt eine geringe Größe.'}
+  ],
+  b:[
+   {q:'Alle Vögel haben Federn. Ein Spatz ist ein Vogel. Was stimmt?',e:'🐦',o:['Ein Spatz hat Federn','Ein Spatz ist ein Fisch','Alle Tiere sind Spatzen'],c:0,h:'Wende beide Aussagen auf den Spatz an.'},
+   {q:'Welche Zahl setzt das Muster fort?',e:'3 · 6 · 9 · 12 · ?',o:['14','15','16'],c:1,h:'Es kommen immer drei dazu.'},
+   {q:'Was passt nicht in die Gruppe?',e:'Apfel · Birne · Karotte · Pflaume',o:['Apfel','Karotte','Pflaume'],c:1,h:'Drei sind Obst, eine ist Gemüse.'},
+   {q:'Wenn heute Dienstag ist, welcher Tag ist morgen?',e:'📅',o:['Montag','Mittwoch','Freitag'],c:1,h:'Gehe im Kalender einen Tag weiter.'},
+   {q:'Welche Aussage ist sicher richtig?',e:'',o:['Ein Quadrat hat vier Seiten','Ein Kreis hat vier Ecken','Ein Dreieck hat fünf Seiten'],c:0,h:'Denke an die Eigenschaften der Formen.'},
+   {q:'Welche Zahl fehlt?',e:'1 · 4 · 7 · 10 · ?',o:['12','13','14'],c:1,h:'Die Reihe wächst immer um drei.'},
+   {q:'Mia ist größer als Ben. Ben ist größer als Tom. Wer ist am kleinsten?',e:'👧 👦 👦',o:['Mia','Ben','Tom'],c:2,h:'Tom ist kleiner als Ben und Ben kleiner als Mia.'},
+   {q:'Welche zwei Dinge gehören zusammen?',e:'',o:['Pinsel und Farbe','Löffel und Schuh','Buch und Banane'],c:0,h:'Mit einem Pinsel und Farbe malt man.'},
+   {q:'Ein Bus hat 8 Fahrgäste. 3 steigen aus. Wie viele bleiben?',e:'🚌 8 − 3',o:['4','5','6'],c:1,h:'Rechne acht minus drei.'},
+   {q:'Welche Form folgt: Dreieck, Viereck, Fünfeck, …?',e:'',o:['Sechseck','Kreis','Oval'],c:0,h:'Die Anzahl der Seiten steigt jeweils um eins.'},
+   {q:'Wenn alle roten Kugeln in die Kiste kommen: Welche bleibt draußen?',e:'🔴 🔴 🔵',o:['Rote Kugel','Blaue Kugel','Keine'],c:1,h:'Die blaue Kugel ist nicht rot.'},
+   {q:'Welche Reihenfolge ist sinnvoll?',e:'🌱 🌷 🌰',o:['Samen, Pflanze, Blüte','Blüte, Samen, Pflanze','Pflanze, Blüte, Samen'],c:0,h:'Aus einem Samen wächst eine Pflanze, die blühen kann.'}
+  ]
+ },
+ world:{
+  m:[
+   {q:'Womit riechen wir?',e:'👃',o:['Mit der Nase','Mit den Füßen','Mit den Ohren'],c:0,h:'Sie sitzt mitten im Gesicht.'},
+   {q:'Womit schmecken wir?',e:'👅',o:['Mit der Zunge','Mit dem Ellbogen','Mit dem Knie'],c:0,h:'Sie ist im Mund.'},
+   {q:'Was ziehen wir an die Füße?',e:'',o:['Schuhe','Handschuhe','Mütze'],c:0,h:'Damit laufen wir draußen.'},
+   {q:'Wo überqueren wir sicher die Straße?',e:'🚦',o:['Am Zebrastreifen','Zwischen Autos','Hinter einem Bus'],c:0,h:'Dort können Autofahrer Menschen besser sehen.'},
+   {q:'Was machen wir vor dem Essen?',e:'🧼',o:['Hände waschen','Schuhe ausziehen','Laut rufen'],c:0,h:'Saubere Hände sind wichtig.'},
+   {q:'Was hilft uns, wenn wir müde sind?',e:'🌙',o:['Schlafen','Rennen','Laut Musik hören'],c:0,h:'Unser Körper braucht Ruhe.'},
+   {q:'Wer hilft bei einem Feuer?',e:'🚒',o:['Feuerwehr','Bäcker','Postbote'],c:0,h:'Sie löscht Brände.'},
+   {q:'Was gehört zum Frühstück?',e:'🥣',o:['Müsli','Schneeschaufel','Fußball'],c:0,h:'Das kann man morgens essen.'},
+   {q:'Womit schützen wir uns vor Regen?',e:'☔',o:['Regenschirm','Sandale','Sonnenhut'],c:0,h:'Er hält Regentropfen ab.'},
+   {q:'Was tun wir, wenn jemand traurig ist?',e:'💗',o:['Trösten und zuhören','Auslachen','Wegschubsen'],c:0,h:'Freundlichkeit hilft.'},
+   {q:'Welche Kleidung tragen wir oft im Winter?',e:'🧣',o:['Warme Jacke','Badeanzug','Shorts'],c:0,h:'Sie hält uns warm.'},
+   {q:'Welches Verkehrsmittel fährt auf Schienen?',e:'🚆',o:['Zug','Fahrrad','Boot'],c:0,h:'Ein Zug fährt auf Gleisen.'}
+  ],
+  b:[
+   {q:'Welche Aufgabe hat die Lunge?',e:'🫁',o:['Atmen','Blut pumpen','Nahrung verdauen'],c:0,h:'Mit der Lunge nehmen wir Sauerstoff auf.'},
+   {q:'Welche Nummer wählt man in Deutschland für den Notruf?',e:'☎️',o:['112','1100','123'],c:0,h:'112 ist die europaweite Notrufnummer.'},
+   {q:'Warum brauchen wir Schlaf?',e:'🌙',o:['Körper und Gehirn erholen sich','Damit wir größer sprechen','Damit wir nichts lernen'],c:0,h:'Schlaf hilft beim Erholen und Lernen.'},
+   {q:'Was bedeutet ein rundes rotes Verkehrsschild oft?',e:'🚫',o:['Verbot oder Einschränkung','Spielplatz','Bushaltestelle'],c:0,h:'Rot weist häufig auf ein Verbot hin.'},
+   {q:'Welche Mahlzeit isst man normalerweise mittags?',e:'🍲',o:['Mittagessen','Frühstück','Mitternachtssnack'],c:0,h:'Der Name verrät die Tageszeit.'},
+   {q:'Was ist Recycling?',e:'♻️',o:['Material wiederverwerten','Müll in den Wald werfen','Alles verbrennen'],c:0,h:'Viele Materialien werden gesammelt und erneut genutzt.'},
+   {q:'Was zeigt ein Thermometer?',e:'🌡️',o:['Temperatur','Uhrzeit','Gewicht'],c:0,h:'Damit messen wir, wie warm oder kalt es ist.'},
+   {q:'Welche Himmelsrichtung liegt ungefähr dort, wo die Sonne morgens aufgeht?',e:'🌅',o:['Osten','Westen','Norden'],c:0,h:'Die Sonne geht im Osten auf.'},
+   {q:'Wozu dient ein Kalender?',e:'📅',o:['Tage und Termine ordnen','Wetter messen','Entfernungen messen'],c:0,h:'Er zeigt Tage, Wochen und Monate.'},
+   {q:'Warum tragen wir im Auto einen Kindersitz?',e:'🚗',o:['Zum Schutz bei Unfällen','Damit wir höher sitzen und hinausrufen','Damit das Auto schneller fährt'],c:0,h:'Ein passender Sitz schützt Kinder.'},
+   {q:'Was gehört zu einer ausgewogenen Ernährung?',e:'🥦 🍎 🍞',o:['Verschiedene Lebensmittel','Nur Süßigkeiten','Nur Pommes'],c:0,h:'Abwechslung versorgt den Körper mit verschiedenen Nährstoffen.'},
+   {q:'Was hilft, Streit fair zu lösen?',e:'🤝',o:['Zuhören und ruhig sprechen','Schreien und schubsen','Nie miteinander reden'],c:0,h:'Beide Seiten sollen erklären können, was sie möchten.'}
+  ]
+ }
+};
+Object.keys(morePreschoolTasks).forEach(topic=>{
+  preschoolTopics[topic].m.push(...morePreschoolTasks[topic].m);
+  preschoolTopics[topic].b.push(...morePreschoolTasks[topic].b);
+});
+
 let preschoolTopic=null,preschoolIndex=0,preschoolFeedback=null;
-function preschoolPage(){const keys=Object.keys(preschoolTopics);if(!preschoolTopic||!preschoolTopics[preschoolTopic])return `<div class="section-title"><h3>🧠 Vorschule & Entdecken</h3><span class="muted">Für ${child}</span></div><div class="story"><div style="font-size:38px;text-align:center">🏰 🌈 🦄</div><h3 style="text-align:center">Willkommen im Zauber-Lernland!</h3><p>Wähle eine Welt und löse kleine Rätsel. ${child==='Malak'?'Wir üben spielerisch mit einfachen Fragen und Bildern.':'Du bekommst etwas kniffligere Aufgaben und kleine Denkaufgaben.'}</p></div><div class="grid">${keys.map(k=>{const t=preschoolTopics[k];return `<button class="tile" onclick="openPreschool('${k}')"><span style="font-size:38px">${t.emoji}</span><strong>${t.title}</strong><small>${t.desc}</small></button>`}).join('')}</div><div class="notice">✨ Jede richtige Antwort bringt einen Stern. Du kannst jederzeit das Thema wechseln.</div>`;const t=preschoolTopics[preschoolTopic],list=child==='Malak'?t.m:t.b,task=list[preschoolIndex%list.length];return `<div class="section-title"><h3>${t.emoji} ${t.title}</h3><span class="muted">${child} · ${preschoolIndex+1}/${list.length}</span></div><div class="progress"><i style="width:${(preschoolIndex+1)/list.length*100}%"></i></div><div class="panel" style="text-align:center"><div style="font-size:46px;margin:8px">${task.e}</div><h3>${task.q}</h3><div class="answers">${task.o.map((o,i)=>`<button onclick="answerPreschool(${i})" ${preschoolFeedback?'disabled':''}>${o}</button>`).join('')}</div>${preschoolFeedback?`<div class="write-feedback ${preschoolFeedback.ok?'good':'try'}">${preschoolFeedback.ok?'🌟 Genau richtig! Super gemacht!':'💛 Noch nicht ganz. '+task.h}</div><div class="actions" style="justify-content:center"><button class="btn primary" onclick="nextPreschool()">${preschoolIndex+1===list.length?'Thema abschließen':'Nächste Aufgabe'} →</button></div>`:''}</div><div class="actions"><button class="btn soft" onclick="openPreschool(null)">← Alle Themen</button><button class="btn" onclick="preschoolFeedback=null;render()">↻ Nochmal versuchen</button></div>`}
+function preschoolPage(){const keys=Object.keys(preschoolTopics);if(!preschoolTopic||!preschoolTopics[preschoolTopic])return `<div class="section-title"><h3>🧠 Vorschule & Entdecken</h3><span class="muted">Für ${child}</span></div><div class="story"><div style="font-size:38px;text-align:center">🏰 🌈 🦄</div><h3 style="text-align:center">Willkommen im Zauber-Lernland!</h3><p>Wähle eine Welt und löse kleine Rätsel. ${child==='Malak'?'Wir üben spielerisch mit einfachen Fragen und Bildern.':'Du bekommst etwas kniffligere Aufgaben und kleine Denkaufgaben.'}</p></div><div class="grid">${keys.map(k=>{const t=preschoolTopics[k];return `<button class="tile" onclick="openPreschool('${k}')"><span style="font-size:38px">${t.emoji}</span><strong>${t.title}</strong><small>${t.desc}</small><small>📚 ${child==='Malak'?t.m.length:t.b.length} Übungen</small></button>`}).join('')}</div><div class="notice">✨ Jede richtige Antwort bringt einen Stern. Du kannst jederzeit das Thema wechseln.</div>`;const t=preschoolTopics[preschoolTopic],list=child==='Malak'?t.m:t.b,task=list[preschoolIndex%list.length];return `<div class="section-title"><h3>${t.emoji} ${t.title}</h3><span class="muted">${child} · ${preschoolIndex+1}/${list.length}</span></div><div class="progress"><i style="width:${(preschoolIndex+1)/list.length*100}%"></i></div><div class="panel" style="text-align:center"><div style="font-size:46px;margin:8px">${task.e}</div><h3>${task.q}</h3><div class="answers">${task.o.map((o,i)=>`<button onclick="answerPreschool(${i})" ${preschoolFeedback?'disabled':''}>${o}</button>`).join('')}</div>${preschoolFeedback?`<div class="write-feedback ${preschoolFeedback.ok?'good':'try'}">${preschoolFeedback.ok?'🌟 Genau richtig! Super gemacht!':'💛 Noch nicht ganz. '+task.h}</div><div class="actions" style="justify-content:center"><button class="btn primary" onclick="nextPreschool()">${preschoolIndex+1===list.length?'Thema abschließen':'Nächste Aufgabe'} →</button></div>`:''}</div><div class="actions"><button class="btn soft" onclick="openPreschool(null)">← Alle Themen</button><button class="btn" onclick="preschoolFeedback=null;render()">↻ Nochmal versuchen</button></div>`}
 function openPreschool(k){preschoolTopic=k;preschoolIndex=0;preschoolFeedback=null;render()}
 function answerPreschool(i){if(preschoolFeedback)return;const t=preschoolTopics[preschoolTopic],list=child==='Malak'?t.m:t.b,task=list[preschoolIndex%list.length],ok=i===task.c;preschoolFeedback={ok};if(ok)award('preschool-'+child+'-'+preschoolTopic+'-'+preschoolIndex);render()}
 function nextPreschool(){const t=preschoolTopics[preschoolTopic],list=child==='Malak'?t.m:t.b;if(preschoolIndex+1>=list.length){preschoolTopic=null;preschoolIndex=0}else preschoolIndex++;preschoolFeedback=null;render()}
